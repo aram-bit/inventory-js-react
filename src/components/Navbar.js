@@ -8,6 +8,6 @@ const Navbar = () => {
             7
           </span>
         </div>
-  );
+  )
 };
 export default Navbar;

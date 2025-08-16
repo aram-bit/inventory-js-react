@@ -2,6 +2,14 @@ import { useState } from "react";
 
 const CategoryForm = () => {
   const [isShow, setIsShow] = useState(false);
+  const [categoryFormData, setCategoryFormData] = useState({
+    title: "",
+    description: "",
+  });
+  const changeHandler = (e) => {
+    const { name, value } = e.target;
+    setCategoryFormData({ ...categoryFormData, [name]: value });
+  };
   return (
     <section>
       <div className={`mb-6 ${isShow ? "" : "hidden"} `} id="category-wrapper">
@@ -18,9 +26,11 @@ const CategoryForm = () => {
             </label>
             <input
               type="text"
-              name="category-title"
+              name="title"
               id="category-title"
-              className="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full md:w-auto p-2"
+              className="bg-transparent rounded-xl border border-slate-500 text-slate-100 w-full md:w-auto p-2"
+              value={categoryFormData.title}
+              onChange={changeHandler}
             />
           </div>
           <div>
@@ -31,10 +41,12 @@ const CategoryForm = () => {
               description
             </label>
             <textarea
+              value={categoryFormData.description}
               className="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full p-2"
               type=" text"
-              name="category-description"
+              name="description"
               id="category-description"
+              onChange={changeHandler}
             ></textarea>
           </div>
           <div className="flex items-center justify-between gap-x-4">

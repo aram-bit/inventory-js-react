@@ -6,9 +6,20 @@ const CategoryForm = () => {
     title: "",
     description: "",
   });
+  const [categories, setCategories] = useState([]);
   const changeHandler = (e) => {
     const { name, value } = e.target;
     setCategoryFormData({ ...categoryFormData, [name]: value });
+  };
+  const addNewCategoryHandler = (e) => {
+    e.preventDefault();
+    if(!(categoryFormData.title) || !(categoryFormData.description)) return null;
+    const newCategory = {
+      ...categoryFormData,
+      createdAt: new Date().toISOString(),
+    };
+    setCategories([...categories, newCategory]);
+    setCategoryFormData({title:"",description:""})
   };
   return (
     <section>
@@ -63,6 +74,7 @@ const CategoryForm = () => {
             <button
               id="add-new-category"
               className="flex-1 bg-slate-500 text-slate-200 rounded-xl py-2"
+              onClick={addNewCategoryHandler}
             >
               Add Category
             </button>

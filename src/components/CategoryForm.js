@@ -1,25 +1,25 @@
 import { useState } from "react";
 
-const CategoryForm = () => {
+const CategoryForm = ({ categories, setCategories }) => {
   const [isShow, setIsShow] = useState(false);
   const [categoryFormData, setCategoryFormData] = useState({
     title: "",
     description: "",
   });
-  const [categories, setCategories] = useState([]);
   const changeHandler = (e) => {
     const { name, value } = e.target;
     setCategoryFormData({ ...categoryFormData, [name]: value });
   };
   const addNewCategoryHandler = (e) => {
     e.preventDefault();
-    if(!(categoryFormData.title) || !(categoryFormData.description)) return null;
+    if (!categoryFormData.title || !categoryFormData.description) return null;
     const newCategory = {
       ...categoryFormData,
       createdAt: new Date().toISOString(),
+      id: new Date().getTime(),
     };
     setCategories([...categories, newCategory]);
-    setCategoryFormData({title:"",description:""})
+    setCategoryFormData({ title: "", description: "" });
   };
   return (
     <section>

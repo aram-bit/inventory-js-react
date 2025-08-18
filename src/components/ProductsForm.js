@@ -1,4 +1,15 @@
+import { useState } from "react";
+
 const ProductsForm = ({ categories }) => {
+  const [productsFormData, setProductsFormData] = useState({
+    title: "",
+    quantity: 0,
+    category: "",
+  });
+  const changeHandler = (e) => {
+    const { name, value } = e.target;
+    setProductsFormData({ ...ProductsForm, [name]: value });
+  };
   return (
     <div className="mb-6">
       <h2 className="text-xl text-slate-300 font-bold mb-2">Add New Product</h2>
@@ -9,9 +20,11 @@ const ProductsForm = ({ categories }) => {
           </label>
           <input
             type="text"
-            name="product-title"
+            name="title"
             id="product-title"
             className="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full md:w-auto p-2"
+            value={productsFormData.title}
+            onChange={changeHandler}
           />
         </div>
         <div>
@@ -24,8 +37,10 @@ const ProductsForm = ({ categories }) => {
           <input
             className="bg-transparent rounded-xl border border-slate-500 text-slate-400 w-full md:w-auto p-2"
             type="number"
-            name="product-quantity"
+            name="quantity"
             id="product-quantity"
+            value={productsFormData.quantity}
+            onChange={changeHandler}
           />
         </div>
         <div>
@@ -36,19 +51,21 @@ const ProductsForm = ({ categories }) => {
             category
           </label>
           <select
-            name="product-category"
+            name="category"
             id="product-category"
+            value={productsFormData.category}
             className="bg-transparent text-slate-400 rounded-xl w-full p-2"
+            onChange={changeHandler}
           >
-            <option className="bg-slate-500 text-slate-300" value="">
+            <option className="bg-slate-500 text-slate-300">
               select a category
             </option>
             {categories.map((category) => {
               return (
                 <option
                   className="bg-slate-500 text-slate-100"
-                  value=""
-                  key={category.createdAt}
+                  value={category.title}
+                  key={category.id}
                 >
                   {category.title}
                 </option>

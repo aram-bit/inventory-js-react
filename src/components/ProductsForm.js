@@ -6,9 +6,20 @@ const ProductsForm = ({ categories }) => {
     quantity: 0,
     category: "",
   });
+  const [products, setProducts] = useState([]);
   const changeHandler = (e) => {
     const { name, value } = e.target;
-    setProductsFormData({ ...ProductsForm, [name]: value });
+    setProductsFormData({ ...productsFormData, [name]: value });
+  };
+  const addNewProduct = (e) => {
+    e.preventDefault();
+    const newProduct = {
+      ...productsFormData,
+      createdAt: new Date().toISOString(),
+      id: new Date().getTime(),
+    };
+    setProducts((products) => [...products, newProduct]);
+    setProductsFormData({ title: "", quantity: 0, category: "" });
   };
   return (
     <div className="mb-6">
@@ -77,6 +88,7 @@ const ProductsForm = ({ categories }) => {
           <button
             id="add-new-product"
             className="flex-1 bg-slate-500 text-slate-200 rounded-xl py-2"
+            onClick={addNewProduct}
           >
             Add new Product
           </button>

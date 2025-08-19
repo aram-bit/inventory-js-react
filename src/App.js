@@ -1,22 +1,56 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import CategoryForm from "./components/CategoryForm.js";
 import Navbar from "./components/Navbar.js";
 import ProductsForm from "./components/ProductsForm.js";
 import ProductsList from "./components/ProductsList.js";
+import Filter from "./components/Filter.js";
 
 function App() {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
-
+  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [sort, setSort] = useState("");
+  const [searchValue, setSearchValue] = useState("");
+  const searchHandler = (e) => {
+    setSearchValue(e.target.value.trim().toLowerCase());
+  };
+  const sortHandler = (e) => {
+    setSort(e.target.value);
+  };
+  useEffect(() => {
+    let result = products;
+    result = filterSearchTitle(result);
+    result = sortDate(result);
+    setFilteredProducts(result);
+  }, [sort, searchValue, products]);
+  const filterSearchTitle = (array) => {
+    return array.filter((p) => p.title.toLowerCase().includes(searchValue));
+  };
+  const sortDate = (array) => {
+    let sortedProducts = [...array];
+    return sortedProducts.sort((a, b) => {
+      if (sort === "latest") {
+        return new Date(a.createdAt) > new Date(b.createdAt) ? -1 : 1;
+      } else if (sort === "oldest") {
+        return new Date(b.createdAt) > new Date(a.createdAt) ? -1 : 1;
+      }
+    });
+  };
   return (
     <div>
       <div className="bg-slate-800 min-h-screen">
         <Navbar />
         <div className="container max-w-screen-sm mx-auto p-4">
           <CategoryForm categories={categories} setCategories={setCategories} />
-          <ProductsForm categories={categories} products={products} setProducts={setProducts}/>
-          <ProductsList  products={products} setProducts={setProducts}/>
+          <ProductsForm categories={categories} setProducts={setProducts} />
+          <Filter
+            onSort={sortHandler}
+            onSearch={searchHandler}
+            sort={sort}
+            searchValue={searchValue}
+          />
+          <ProductsList products={filteredProducts} setProducts={setProducts} />
         </div>
       </div>
     </div>

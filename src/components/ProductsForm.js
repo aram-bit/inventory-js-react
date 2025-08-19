@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const ProductsForm = ({ categories,products,setProducts }) => {
+const ProductsForm = ({ categories,setProducts }) => {
   const [productsFormData, setProductsFormData] = useState({
     title: "",
     quantity: 0,

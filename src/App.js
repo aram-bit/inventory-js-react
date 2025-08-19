@@ -16,7 +16,7 @@ function App() {
         <div className="container max-w-screen-sm mx-auto p-4">
           <CategoryForm categories={categories} setCategories={setCategories} />
           <ProductsForm categories={categories} products={products} setProducts={setProducts}/>
-          <ProductsList  products={products}/>
+          <ProductsList  products={products} setProducts={setProducts}/>
         </div>
       </div>
     </div>

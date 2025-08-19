@@ -1,12 +1,11 @@
 import { useState } from "react";
 
-const ProductsForm = ({ categories }) => {
+const ProductsForm = ({ categories,products,setProducts }) => {
   const [productsFormData, setProductsFormData] = useState({
     title: "",
     quantity: 0,
     category: "",
   });
-  const [products, setProducts] = useState([]);
   const changeHandler = (e) => {
     const { name, value } = e.target;
     setProductsFormData({ ...productsFormData, [name]: value });

@@ -11,7 +11,15 @@ function App() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [sort, setSort] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [searchValue, setSearchValue] = useState("");
+  const selectCategoryHandler = (e) => {
+    setSelectedCategory(e.target.value);
+  };
+  const filterSelectedCategory = (array) => {
+    if (!selectedCategory) return array;
+    return array.filter((item) => item.category === selectedCategory);
+  };
   const searchHandler = (e) => {
     setSearchValue(e.target.value.trim().toLowerCase());
   };
@@ -21,9 +29,10 @@ function App() {
   useEffect(() => {
     let result = products;
     result = filterSearchTitle(result);
+    result = filterSelectedCategory(result);
     result = sortDate(result);
     setFilteredProducts(result);
-  }, [sort, searchValue, products]);
+  }, [sort, searchValue, products, selectedCategory]);
   const filterSearchTitle = (array) => {
     return array.filter((p) => p.title.toLowerCase().includes(searchValue));
   };
@@ -66,6 +75,9 @@ function App() {
             onSearch={searchHandler}
             sort={sort}
             searchValue={searchValue}
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onSelectCategory={selectCategoryHandler}
           />
           <ProductsList products={filteredProducts} setProducts={setProducts} />
         </div>
